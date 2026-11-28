@@ -10,7 +10,8 @@ import {
 } from "@codemirror/language"
 import {SyntaxNode} from "@lezer/common"
 import {styleTags, tags as t} from "@lezer/highlight"
-import {completeFromList, CompletionSource} from "@codemirror/autocomplete"
+import {CompletionSource} from "@codemirror/autocomplete"
+import {luaKeywordCompletion, localCompletionSource, snippets} from "./complete.js"
 
 // A block indents its body by one unit, and pulls the line that closes it back
 // out again. Lua closes four different constructs with `end` and one with
@@ -22,12 +23,14 @@ function blockIndent(context: TreeIndentContext) {
   return closesBlock.test(context.textAfter) ? base : base + context.unit
 }
 
+// A fold has to start on the line where the block opens, so it runs from the
+// end of the header (`then`, `do`, the parameter list or `repeat`) to the
+// keyword that closes the block. An `if` with `else` branches folds as one.
 function foldBody(node: SyntaxNode) {
-  const blocks = node.getChildren("Block")
-  if (!blocks.length) return null
-  const from = blocks[0].from,
-    to = blocks[blocks.length - 1].to
-  return from < to ? {from, to} : null
+  const open = node.getChild("Block")?.prevSibling
+  const close = node.lastChild?.name == "end" ? node.lastChild : node.getChild("until")
+  if (!open || !close) return null
+  return open.to < close.from ? {from: open.to, to: close.from} : null
 }
 
 const blockStatements =
@@ -96,42 +99,17 @@ export const luaLanguage = LRLanguage.define({
   }
 })
 
-const keywords =
-  "and break do else elseif end false for function goto if in local nil not or repeat return then true until while"
-    .split(" ")
-    .map(label => ({label, type: "keyword"}))
+/// Autocompletion for Lua's keywords, snippets, globals and standard library
+/// tables. It offers nothing inside strings and comments.
+export const luaCompletion: CompletionSource = luaKeywordCompletion
 
-// The standard library as of 5.4, which is small enough to write down and is
-// the half of Lua that nobody remembers the spelling of. Members are offered
-// on their table, so `string.` proposes `format` rather than everything.
-const globals = [
-  "assert", "collectgarbage", "dofile", "error", "getmetatable", "ipairs", "load",
-  "loadstring", "next", "pairs", "pcall", "print", "rawequal", "rawget", "rawlen",
-  "rawset", "require", "select", "setmetatable", "tonumber", "tostring", "type",
-  "unpack", "xpcall", "warn"
-].map(label => ({label, type: "function"}))
-
-const libraries = ["string", "table", "math", "io", "os", "coroutine", "utf8", "debug", "package"].map(
-  label => ({label, type: "namespace"})
-)
-
-const constants = [
-  {label: "_G", type: "variable"},
-  {label: "_VERSION", type: "variable"},
-  {label: "self", type: "variable"}
-]
-
-/// Autocompletion for Lua's keywords, globals and standard library tables.
-export const luaCompletion: CompletionSource = completeFromList([
-  ...keywords,
-  ...globals,
-  ...libraries,
-  ...constants
-])
-
-/// Lua language support, with completion for the standard library.
+/// Lua language support, with completion for keywords, snippets, the standard
+/// library and the names declared in the file.
 export function lua() {
-  return new LanguageSupport(luaLanguage, [luaLanguage.data.of({autocomplete: luaCompletion})])
+  return new LanguageSupport(luaLanguage, [
+    luaLanguage.data.of({autocomplete: luaKeywordCompletion}),
+    luaLanguage.data.of({autocomplete: localCompletionSource})
+  ])
 }
 
-export {parser}
+export {parser, snippets, localCompletionSource}

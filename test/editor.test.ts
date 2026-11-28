@@ -9,7 +9,7 @@ import assert from "node:assert"
 import {lua, luaLanguage} from "../dist/index.js"
 import {highlightTree, tagHighlighter, tags as t} from "@lezer/highlight"
 import {EditorState} from "@codemirror/state"
-import {getIndentation} from "@codemirror/language"
+import {getIndentation, foldable, ensureSyntaxTree} from "@codemirror/language"
 
 // The shipped `classHighlighter` collapses tags to a small vocabulary; it has
 // no class at all for a called name, so testing against it would only measure
@@ -108,4 +108,21 @@ test("a function body indents, and until closes a repeat", () => {
 test("a table constructor indents to its brace", () => {
   const code = "t = {\n\n}"
   assert.equal(indentAt(code, 6), 2)
+})
+
+function foldAt(code: string, line: number) {
+  const state = EditorState.create({doc: code, extensions: [lua()]})
+  ensureSyntaxTree(state, state.doc.length, 1e9)
+  const l = state.doc.line(line)
+  return foldable(state, l.from, l.to)
+}
+
+test("a function body and a table fold", () => {
+  const code = "function f()\n  return 1\nend\nt = {\n  1,\n}"
+  const fn = foldAt(code, 1)
+  assert.ok(fn, "the function does not fold")
+  assert.equal(code.slice(fn!.from, fn!.to), "\n  return 1\n")
+  assert.ok(foldAt(code, 4), "the table does not fold")
+  assert.ok(foldAt("if a then\n  f()\nelse\n  g()\nend", 1), "the if does not fold")
+  assert.ok(foldAt("for i = 1, 3 do\n  f()\nend", 1), "the loop does not fold")
 })

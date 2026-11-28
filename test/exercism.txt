@@ -1,0 +1,52 @@
+# A module table with a function field (from the Exercism hamming example)
+
+local Hamming = {}
+
+function Hamming.compute(a, b)
+  assert(#a == #b, 'strands must be of equal length')
+  local distance = 0
+  for i = 1, a:len() do
+    if (a:sub(i, i) ~= b:sub(i, i)) then
+      distance = distance + 1
+    end
+  end
+  return distance
+end
+
+return Hamming
+
+==>
+
+Chunk(Block(LocalStatement(local,AttribName(VariableDefinition),"=",TableExpression("{","}")),FunctionDeclaration(function,FunctionName(Name,".",PropertyName),ParamList("(",VariableDefinition,",",VariableDefinition,")"),Block(ExpressionStatement(CallExpression(Name,ArgList("(",BinaryExpression(UnaryExpression(LengthOp,Name),CompareOp,UnaryExpression(LengthOp,Name)),",",String,")"))),LocalStatement(local,AttribName(VariableDefinition),"=",Number),ForNumericStatement(for,VariableDefinition,"=",Number,",",MethodCallExpression(Name,":",MethodName,ArgList("(",")")),do,Block(IfStatement(if,ParenthesizedExpression("(",BinaryExpression(MethodCallExpression(Name,":",MethodName,ArgList("(",Name,",",Name,")")),CompareOp,MethodCallExpression(Name,":",MethodName,ArgList("(",Name,",",Name,")"))),")"),then,Block(AssignStatement(Name,"=",BinaryExpression(Name,ArithOp,Number))),end)),end),ReturnStatement(return,Name)),end),ReturnStatement(return,Name)))
+
+# A chunk that returns a function (from the Exercism raindrops example)
+
+return function(n)
+  local result = ''
+  if n % 3 == 0 then
+    result = result .. 'Pling'
+  end
+  if n % 5 == 0 then
+    result = result .. 'Plang'
+  end
+  if n % 7 == 0 then
+    result = result .. 'Plong'
+  end
+  return result ~= '' and result or tostring(n)
+end
+
+==>
+
+Chunk(Block(ReturnStatement(return,FunctionExpression(function,ParamList("(",VariableDefinition,")"),Block(LocalStatement(local,AttribName(VariableDefinition),"=",String),IfStatement(if,BinaryExpression(BinaryExpression(Name,ArithOp,Number),CompareOp,Number),then,Block(AssignStatement(Name,"=",BinaryExpression(Name,ConcatOp,String))),end),IfStatement(if,BinaryExpression(BinaryExpression(Name,ArithOp,Number),CompareOp,Number),then,Block(AssignStatement(Name,"=",BinaryExpression(Name,ConcatOp,String))),end),IfStatement(if,BinaryExpression(BinaryExpression(Name,ArithOp,Number),CompareOp,Number),then,Block(AssignStatement(Name,"=",BinaryExpression(Name,ConcatOp,String))),end),ReturnStatement(return,BinaryExpression(BinaryExpression(BinaryExpression(Name,CompareOp,String),and,Name),or,CallExpression(Name,ArgList("(",Name,")"))))),end))))
+
+# A constructor method using a metatable (from the Exercism bank-account example)
+
+function BankAccount:new()
+  local o = setmetatable({ _balance = 0, _open = false }, self)
+  self.__index = self
+  return o
+end
+
+==>
+
+Chunk(Block(FunctionDeclaration(function,FunctionName(Name,":",MethodName),ParamList("(",")"),Block(LocalStatement(local,AttribName(VariableDefinition),"=",CallExpression(Name,ArgList("(",TableExpression("{",Property(PropertyName,"=",Number),",",Property(PropertyName,"=",False(false)),"}"),",",Name,")"))),AssignStatement(MemberExpression(Name,".",PropertyName),"=",Name),ReturnStatement(return,Name)),end)))
