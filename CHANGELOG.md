@@ -1,5 +1,27 @@
 # Changelog
 
+## Unreleased (Exercism fork)
+
+Published as `@exercism/codemirror-lang-lua`.
+
+### New features
+
+Completion offers the names declared in the file, each only where it is in
+scope, and the fields declared on a table after `name.`, `name:` and `self.`.
+The standard library's members are offered after their table, and the string
+methods after `:`.
+
+Snippets for functions, `if`, the three common `for` loops, `while`,
+`repeat` and a metatable class.
+
+Keyword completion is turned off inside strings and comments.
+
+### Bug fixes
+
+Blocks fold from the line where they open. Before, a fold started at the
+first statement of the body, on the next line, so the fold gutter never
+offered it.
+
 ## 0.2.2 (2026-08-06)
 
 The repository link, which npm renders as a link and a browser cannot follow

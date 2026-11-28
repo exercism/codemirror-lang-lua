@@ -1,4 +1,18 @@
-# @codincod/codemirror-lang-lua [![NPM version](https://img.shields.io/npm/v/@codincod/codemirror-lang-lua.svg)](https://www.npmjs.org/package/@codincod/codemirror-lang-lua)
+# @exercism/codemirror-lang-lua
+
+This is Exercism's fork of
+[@codincod/codemirror-lang-lua](https://codeberg.org/reeven/codemirror-lang-lua),
+written by CodinCod. Exercism uses it for Lua in the editor on
+[exercism.org](https://exercism.org). Our changes are on the `exercism` branch,
+and `master` follows upstream.
+
+The fork adds completion for the names declared in the file, snippets, members
+of the standard library tables, and fields declared on a table. It also makes
+blocks fold from the line where they open.
+
+The rest of this README is upstream's.
+
+## @codincod/codemirror-lang-lua
 
 [ [**CHANGELOG**](https://codeberg.org/reeven/codemirror-lang-lua/src/branch/master/CHANGELOG.md) ]
 
@@ -20,7 +34,7 @@ This code is released under an
 
 ```javascript
 import {EditorView, basicSetup} from "codemirror"
-import {lua} from "@codincod/codemirror-lang-lua"
+import {lua} from "@exercism/codemirror-lang-lua"
 
 const view = new EditorView({
   parent: document.body,
@@ -91,7 +105,8 @@ No corpus ships here. Rosetta Code is under the GNU Free Documentation License
 
 **`lua`**`() → LanguageSupport`
 
-Lua language support, with completion for the standard library.
+Lua language support, with completion for keywords, snippets, the standard
+library and the names declared in the file.
 
 **`luaLanguage`**`: LRLanguage`
 
@@ -100,7 +115,21 @@ with highlighting, folding and indentation information.
 
 **`luaCompletion`**`: CompletionSource`
 
-Autocompletion for Lua's keywords, globals and standard library tables.
+Autocompletion for Lua's keywords, snippets, globals and standard library
+tables. It offers nothing inside strings and comments.
+
+**`localCompletionSource`**`: CompletionSource`
+
+Completes the names declared in the file. A local is offered from the end of
+its declaration to the end of its block, a parameter inside its function and a
+loop variable inside its loop. Globals and global functions are offered
+everywhere. After `name.` or `name:` it offers the fields declared on that
+table, or the standard library's members, and after `self.` inside a method it
+offers the fields of the method's table.
+
+**`snippets`**`: readonly Completion[]`
+
+Snippets for functions, conditionals, loops and a metatable class.
 
 **`parser`**`: LRParser`
 
