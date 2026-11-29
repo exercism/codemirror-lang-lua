@@ -1,33 +1,17 @@
 # @exercism/codemirror-lang-lua
 
-This is Exercism's fork of
-[@codincod/codemirror-lang-lua](https://codeberg.org/reeven/codemirror-lang-lua),
-written by CodinCod. Exercism uses it for Lua in the editor on
-[exercism.org](https://exercism.org). Our changes are on the `main` branch.
-
-The fork adds completion for the names declared in the file, snippets, members
-of the standard library tables, and fields declared on a table. It also makes
-blocks fold from the line where they open.
-
-The rest of this README is upstream's.
-
-## @codincod/codemirror-lang-lua
-
-[ [**CHANGELOG**](https://codeberg.org/reeven/codemirror-lang-lua/src/branch/master/CHANGELOG.md) ]
+[ [**CHANGELOG**](CHANGELOG.md) ]
 
 This package implements Lua language support for the
 [CodeMirror](https://codemirror.net/) code editor, using a
 [Lezer](https://lezer.codemirror.net/) grammar written for this package.
+Exercism uses it in the Lua editor on [exercism.org](https://exercism.org).
 
 CodeMirror ships Lua as a CodeMirror 5 stream mode. A stream mode colours
 tokens and stops there. Without a tree there is no structural folding, no
 indentation that knows what a block is, and no node-aware selection.
 
-Written in part for [CodinCod](https://codincod.com/), a competitive coding
-platform, where it colours the editor people solve puzzles in.
-
-This code is released under an
-[MIT license](https://codeberg.org/reeven/codemirror-lang-lua/src/branch/master/LICENSE).
+This code is released under an [MIT license](LICENSE).
 
 ## Install
 
@@ -47,6 +31,12 @@ const view = new EditorView({
   extensions: [basicSetup, lua()]
 })
 ```
+
+## Completion
+
+`lua()` includes completion for keywords, snippets, the names declared in the
+file, the members of the standard library tables, and the fields declared on a
+table. The API reference below describes each completion source.
 
 ## Coverage
 
@@ -123,7 +113,8 @@ library and the names declared in the file.
 **`luaLanguage`**`: LRLanguage`
 
 A language provider based on the Lezer Lua parser in this package, extended
-with highlighting, folding and indentation information.
+with highlighting, folding and indentation information. Blocks fold from the
+line where they open.
 
 **`luaCompletion`**`: CompletionSource`
 
@@ -146,3 +137,8 @@ Snippets for functions, conditionals, loops and a metatable class.
 **`parser`**`: LRParser`
 
 The raw Lezer parser, for tooling that wants the tree without an editor.
+
+## Contributing
+
+Please read about how to [contribute to Exercism](https://exercism.org/docs/building).
+Be sure to read the Exercism [Code of Conduct](https://exercism.org/docs/using/legal/code-of-conduct).
