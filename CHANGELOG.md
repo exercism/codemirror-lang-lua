@@ -1,8 +1,11 @@
 # Changelog
 
-## Unreleased (Exercism fork)
+## 1.0.0
 
-Published as `@exercism/codemirror-lang-lua`.
+This is Exercism's first release of the package, published as
+`@exercism/codemirror-lang-lua`. It adds completion of the names declared in the
+file, snippets, standard library members and table fields, and folds blocks from
+the line where they open.
 
 ### New features
 
