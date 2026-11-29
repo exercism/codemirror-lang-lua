@@ -29,6 +29,12 @@ platform, where it colours the editor people solve puzzles in.
 This code is released under an
 [MIT license](https://codeberg.org/reeven/codemirror-lang-lua/src/branch/master/LICENSE).
 
+## Install
+
+```bash
+npm install @exercism/codemirror-lang-lua
+```
+
 ## Usage
 
 ```javascript
@@ -96,9 +102,16 @@ ordinary `--` line comment, so a levelled long comment left its body and its
 closer behind as code, and one snippet had been reduced to nothing but
 `]====]`. These numbers are from the corpus rebuilt after that was fixed.
 
-`npm run corpus -- path/to/files` runs the measurement over your own directory.
 No corpus ships here. Rosetta Code is under the GNU Free Documentation License
 1.2 and cannot be redistributed under this one.
+
+## Building and testing
+
+```bash
+npm install   # installs the dependencies and builds dist/
+npm run build # regenerates the parser and rebuilds dist/
+npm test      # builds, then runs the tests
+```
 
 ## API Reference
 
