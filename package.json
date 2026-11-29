@@ -1,6 +1,6 @@
 {
   "name": "@exercism/codemirror-lang-lua",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Lua language support for the CodeMirror code editor",
   "keywords": [
     "editor",
@@ -43,7 +43,7 @@
   "homepage": "https://github.com/exercism/codemirror-lang-lua",
   "repository": {
     "type": "git",
-    "url": "https://github.com/exercism/codemirror-lang-lua"
+    "url": "git+https://github.com/exercism/codemirror-lang-lua.git"
   },
   "bugs": {
     "url": "https://github.com/exercism/codemirror-lang-lua/issues"
