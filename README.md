@@ -3,8 +3,7 @@
 This is Exercism's fork of
 [@codincod/codemirror-lang-lua](https://codeberg.org/reeven/codemirror-lang-lua),
 written by CodinCod. Exercism uses it for Lua in the editor on
-[exercism.org](https://exercism.org). Our changes are on the `exercism` branch,
-and `master` follows upstream.
+[exercism.org](https://exercism.org). Our changes are on the `main` branch.
 
 The fork adds completion for the names declared in the file, snippets, members
 of the standard library tables, and fields declared on a table. It also makes
