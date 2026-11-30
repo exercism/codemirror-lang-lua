@@ -1,6 +1,6 @@
 {
   "name": "@exercism/codemirror-lang-lua",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Lua language support for the CodeMirror code editor",
   "keywords": [
     "editor",

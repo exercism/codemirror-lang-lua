@@ -4,12 +4,13 @@ import {
   CompletionContext,
   CompletionResult,
   CompletionSource,
-  completeFromList,
   ifNotIn,
   snippetCompletion
 } from "@codemirror/autocomplete"
 import {SyntaxNode, Tree} from "@lezer/common"
 import {EditorState} from "@codemirror/state"
+import {completeWords} from "./complete-words"
+import {onlyAtCursor} from "./typed-word"
 
 /// Snippets for the constructs people type most: functions, conditionals,
 /// loops, and the metatable pattern Lua uses in place of classes.
@@ -129,7 +130,7 @@ const dontComplete = [
 /// Keywords, snippets, global functions and the standard library tables.
 export const luaKeywordCompletion: CompletionSource = ifNotIn(
   dontComplete,
-  completeFromList([...snippets, ...keywords, ...globals, ...libraryTables, ...constants])
+  completeWords([...snippets, ...keywords, ...globals, ...libraryTables, ...constants])
 )
 
 interface Definition {
@@ -321,7 +322,8 @@ function completeMember(context: CompletionContext, names: FileNames, inner: Syn
     options.push(option)
   }
   const declared = table ? names.fields.get(table) : undefined
-  if (declared) for (const [label, type] of declared) add({label, type})
+  if (declared) for (const [label, type] of declared)
+    if (!onlyAtCursor(context, label)) add({label, type})
   if (operator == "." && library[receiver]) library[receiver].forEach(add)
   if (operator == ":" && !library[receiver]) library.string.forEach(option => add({...option, detail: "string"}))
   if (!options.length) return null
